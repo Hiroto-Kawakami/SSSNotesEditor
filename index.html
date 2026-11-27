@@ -85,7 +85,7 @@ aside label.chk input{width:auto}
   <button id="pl" class="pri">▶ 再生・停止</button>
   <span id="tm">0:00.000</span>
   <button id="cp" data-a="clap" class="on">♪ クラップ</button>
-  <button class="cb" data-a="p1">⚙ 譜面設定</button><button class="cb" data-a="p2">✎ ノーツ種編集</button><button class="cb" data-a="spd" title="選択中の点・ノーツのスクロール速度">⏩ 速度</button>
+  <button class="cb" data-a="p1">⚙ 譜面設定</button><button class="cb" data-a="p2">✎ ノーツ種編集</button><button class="cb" data-a="spd" title="選択中の点・ノーツのスクロール速度と、ロングの終点判定">⏩ 速度・終点</button>
   <span class="sp"></span>
   <button data-a="undo">↶ 元に戻す</button><button data-a="redo">↷ やり直し</button>
 </div>
@@ -130,9 +130,9 @@ aside label.chk input{width:auto}
       <button data-a="deltype">この種類を削除</button>
     </section>
     <section><h3>編集モードの説明</h3>
-      <p>配置: 空いている所のクリックでノーツを置き、ノーツや点のクリックで、その1つだけを削除します(ロングは残りが1点になると全体が消えます)。ロングの点のドラッグで、その1点だけを移動します。点を右クリックするとロングノーツ全体の速度を設定でき、ロングの帯を右クリックすると、中間点の作成かロングノーツの削除を選べます。種類が「ロング」なら続けてクリックして中間点と終点を足し、「ロング終了」(Enter・Esc・右クリックでも可)で確定します。</p>
+      <p>配置: 空いている所のクリックでノーツを置き、ノーツや点のクリックで、その1つだけを削除します(ロングは残りが1点になると全体が消えます)。ただしロングの終点をクリックすると、そこを中間点にして続きを配置できます(終点だけ消すときは選択モードで選んでDeleteキー)。ロングの点のドラッグで、その1点だけを移動します。点を右クリックするとロングノーツ全体の速度を設定でき、ロングの帯を右クリックすると、中間点の作成かロングノーツの削除を選べます。種類が「ロング」なら続けてクリックして中間点と終点を足し、「ロング終了」(Enter・Esc・右クリックでも可)で確定します。</p>
       <p>選択: クリックかドラッグで選びます。Shiftで追加選択。</p>
-      <p>Space 再生・停止 / 数字キー(1〜9) ノーツ種の切り替え / PgUp・PgDn LPBを1ずつ増減 / S・W 前・次の小節の先頭へ / Q 赤線の位置にBPM変更を置く(ダイアログでBPMを入力) / ↑↓・ホイール 移動 / 「＋ 譜面を横に開く」で同じ曲の別の譜面を最大3つ並べて編集(横に広い画面のみ。クリックした列が操作対象になり、見出しが青くなります。保存・各ボタン・クラップ音は操作対象の譜面に効き、コピーしたノーツは別の譜面へ貼り付けられます) / (タッチ)縦ドラッグで譜面を移動・2本指で拡大縮小・長押しで右クリックと同じ操作 / Ctrl+ホイール 拡大縮小 / Ctrl+A 全選択 / Ctrl+C・X・V コピー・切り取り・貼り付け(赤線の位置へ) / Delete 削除 / Ctrl+Z・Y 元に戻す・やり直し / Ctrl+S 保存(Shift併用で名前を付けて保存) / Alt+矢印・画面の◀▲▼▶ 選択中のノーツを1マス移動</p>
+      <p>Space 再生・停止 / 数字キー(1〜9) ノーツ種の切り替え / PgUp・PgDn LPBを1ずつ増減 / S・W 前・次の小節の先頭へ / Q 赤線の位置にBPM変更を置く(ダイアログでBPMを入力) / E 選択したロングの終点判定を切り替え(ロングの帯の右クリックや点の右クリックからも可。連打には設定なし。終点に枠と「判定」が付くロングが判定あり、終点が薄いロングは判定なし) / ↑↓・ホイール 移動 / 「＋ 譜面を横に開く」で同じ曲の別の譜面を最大3つ並べて編集(横に広い画面のみ。クリックした列が操作対象になり、見出しが青くなります。保存・各ボタン・クラップ音は操作対象の譜面に効き、コピーしたノーツは別の譜面へ貼り付けられます) / (タッチ)縦ドラッグで譜面を移動・2本指で拡大縮小・長押しで右クリックと同じ操作 / Ctrl+ホイール 拡大縮小 / Ctrl+A 全選択 / Ctrl+C・X・V コピー・切り取り・貼り付け(赤線の位置へ) / Delete 削除 / Ctrl+Z・Y 元に戻す・やり直し / Ctrl+S 保存(Shift併用で名前を付けて保存) / Alt+矢印・画面の◀▲▼▶ 選択中のノーツを1マス移動</p>
     </section>
   </aside>
 </main>
@@ -145,7 +145,7 @@ aside label.chk input{width:auto}
     <button id="dc">キャンセル</button>
   </div>
 </div>
-<div id="cm" hidden role="menu"><button id="cm1">中間点を作成</button><button id="cm2">ロングノーツを削除</button></div>
+<div id="cm" hidden role="menu"><button id="cm1">中間点を作成</button><button id="cm2">ロングノーツを削除</button><button id="cm3">終点判定をオンにする</button></div>
 <div id="bd" hidden role="dialog" aria-label="BPM変更">
   <h3 id="bdh">BPM変更</h3>
   <input id="bdi" type="number" inputmode="decimal" min="1" step="any">
@@ -153,7 +153,8 @@ aside label.chk input{width:auto}
 </div>
 <div id="dt" hidden role="dialog" aria-label="ノーツの詳細">
   <h3 id="dh">ノーツの詳細</h3>
-  <label id="dsingle">スクロール速度<input id="dsp" type="number" step="0.1" min="0.1" value="1"></label>
+  <label id="dsingle">スクロール速度(0以外・負も可)<input id="dsp" type="number" step="0.1" value="1"></label>
+  <label id="dej" hidden style="display:flex;flex-direction:row;align-items:center;gap:8px"><input id="dejc" type="checkbox" style="width:auto"> 終点を判定する(ロングのみ)</label>
   <div class="row"><button id="dok" class="pri">適用</button><button id="dx">閉じる</button></div>
 </div>
 <script>
@@ -162,11 +163,11 @@ let LANES=5;const NC='#e8467c',LN='#3b82f6',AC=new(window.AudioContext||window.w
 MG.connect(AC.destination);
 const DEF=JSON.stringify([
   {id:1,name:'通常',color:'#3b82f6',shape:'square',long:false,fine:false},
-  {id:2,name:'ロング',color:'#84cc16',shape:'square',long:true,fine:false},
+  {id:2,name:'ロング',color:'#8b5cf6',shape:'square',long:true,fine:false},
   {id:5,name:'W',color:'#f97316',shape:'square',long:false,fine:false},
   {id:3,name:'トレース',color:'#eab308',shape:'circle',long:false,fine:true},
   {id:4,name:'ダメージ',color:'#ef4444',shape:'diamond',long:false,fine:true},
-  {id:6,name:'連打',color:'#8b5cf6',shape:'square',long:true,fine:false},
+  {id:6,name:'連打',color:'#84cc16',shape:'square',long:true,fine:false},
   {id:7,name:'左',color:'#06b6d4',shape:'ltri',long:false,fine:true},
   {id:8,name:'右',color:'#ec4899',shape:'rtri',long:false,fine:true}]);
 let tempo=[{n:0,l:4,bpm:120}],Tc=[0],types=JSON.parse(DEF),curT=1,clapOn=true,clapVol=.5,ls=0;
@@ -188,6 +189,8 @@ const sr=()=>buf?buf.sampleRate:44100;
 const offS=()=>OF/1000;
 const sec=(n,l)=>beat2sec(n/l);
 const typeOf=n=>types.find(x=>x.id===n.t)||types[0];
+const canEJ=n=>{if(!(n.p&&n.p.length))return false;const T=typeOf(n);return T.id!==6&&T.name!=='連打'};
+const EJ=n=>canEJ(n)?{endJudge:!!n.ej}:{};
 function retempo(){tempo.sort((a,b)=>a.n/a.l-b.n/b.l);Tc=[0];for(let i=1;i<tempo.length;i++)Tc[i]=Tc[i-1]+(tempo[i].n/tempo[i].l-tempo[i-1].n/tempo[i-1].l)*60/tempo[i-1].bpm}
 const segOfBeat=b=>{let i=0;while(i+1<tempo.length&&tempo[i+1].n/tempo[i+1].l<=b+1e-9)i++;return i};
 const segOfSec=x=>{let i=0;while(i+1<tempo.length&&Tc[i+1]<=x)i++;return i};
@@ -265,7 +268,17 @@ function drawDoc(i,k,N){
     if(q[0].y<-20||q[q.length-1].y>H+20)return;
     if(long){g.fillStyle=T.color;g.globalAlpha=.2;for(let i=0;i<q.length-1;i++)band(q[i],q[i+1]);g.globalAlpha=1}
     g.fillStyle=T.color;
-    q.forEach((o,i)=>{if(i&&i<q.length-1){g.beginPath();g.arc(o.x,o.y,7,0,7);g.fill()}else head(o.x,o.y,lw,false,T.shape)});
+    q.forEach((o,i)=>{
+      if(i&&i<q.length-1){g.beginPath();g.arc(o.x,o.y,7,0,7);g.fill()}
+      else if(long&&i===q.length-1&&canEJ(n)&&!n.ej){g.globalAlpha=.4;head(o.x,o.y,lw,false,T.shape);g.globalAlpha=1}
+      else head(o.x,o.y,lw,false,T.shape);
+    });
+    if(long&&canEJ(n)&&n.ej){
+      const o=q[q.length-1];
+      g.strokeStyle='#111827';g.lineWidth=2.5;head(o.x,o.y,lw,true,T.shape);
+      g.fillStyle='#111827';g.font='bold 11px system-ui';g.textAlign='left';g.fillText('判定',o.x+lw*.36+6,o.y+4);
+      g.font='11px system-ui';g.textAlign='right';g.fillStyle=T.color;
+    }
     if(n.speed&&n.speed!==1){g.fillStyle='#374151';g.textAlign='left';g.fillText('×'+n.speed,q[0].x+16,q[0].y+4);g.textAlign='right'}
     {g.strokeStyle='#f59e0b';g.lineWidth=2;partsOf(n).forEach((x,i)=>{if(ps.has(x))head(q[i].x,q[i].y,lw,true,T.shape)})}
   };
@@ -366,6 +379,8 @@ let cmc=null;
 function openMenu(x,y,h,p){
   const a=partsOf(h),v=p.n/p.l;let i=0;while(i<a.length-2&&beatOf(a[i+1])<=v)i++;
   cmc={h,p,i,a};
+  $('cm3').hidden=!canEJ(h);
+  $('cm3').textContent=h.ej?'終点判定をオフにする':'終点判定をオンにする';
   const m=$('cm');m.hidden=false;
   m.style.left=Math.max(0,Math.min(x,innerWidth-190))+'px';
   m.style.top=Math.max(0,Math.min(y,innerHeight-m.offsetHeight-10))+'px';
@@ -378,6 +393,7 @@ $('cm1').onclick=()=>{
   push();h.p.splice(i,0,pt);setPs([pt]);
 };
 $('cm2').onclick=()=>{$('cm').hidden=true;delParts(new Set(partsOf(cmc.h)))};
+$('cm3').onclick=()=>{$('cm').hidden=true;push();cmc.h.ej=!cmc.h.ej;msg('終点判定を'+(cmc.h.ej?'オン':'オフ')+'にしました')};
 function copy(){
   if(!sel.size)return;
   clip=JSON.parse(JSON.stringify([...sel]));
@@ -388,7 +404,7 @@ function paste(){
   const l=lpb(),pn=Math.round(sec2beat(t)*l),min=Math.min(...clip.map(beatOf)),S=pn/l-min;
   push();const nn=[];
   for(const c of clip){
-    const n={n:Math.round(c.n+S*c.l),l:c.l,b:c.b,t:c.t,speed:c.speed};
+    const n={n:Math.round(c.n+S*c.l),l:c.l,b:c.b,t:c.t,speed:c.speed,ej:c.ej};
     if(c.p)n.p=c.p.map(q=>({n:Math.round(q.n+S*q.l),l:q.l,b:q.b}));
     if(n.n<0)continue;
     notes.push(n);nn.push(n);
@@ -396,7 +412,7 @@ function paste(){
   sortN();setPs(nn.flatMap(partsOf));msg('貼り付けました');
 }
 function commit(){
-  if(pend&&pend.p.length){push();const n={n:pend.n,l:pend.l,b:pend.b,p:pend.p,t:pend.t};notes.push(n);sortN();setPs(partsOf(n))}
+  if(pend&&pend.p.length){if(!pend.ext)push();const n={n:pend.n,l:pend.l,b:pend.b,p:pend.p,t:pend.t,speed:pend.speed,ej:pend.ej};notes.push(n);sortN();setPs(partsOf(n))}
   pend=null;
 }
 const gp=ev=>{const r=cv.getBoundingClientRect(),{lw,x0,py}=geo(),l=lpb();return{u:(ev.clientX-r.left-x0)/lw,s:Math.round(sec2beat(t+(py-(ev.clientY-r.top))/pps)*l)/l}};
@@ -435,7 +451,9 @@ const own=q=>notes.includes(q)?q:notes.find(m=>(m.p||[]).includes(q));
 const ownersOf=()=>[...new Set([...ps].map(own).filter(Boolean))];
 function openDetail(x,y){
   const d=$('dt'),ow=ownersOf(),v=[...new Set(ow.map(n=>n.speed||1))];
-  $('dh').textContent='速度の設定';
+  const lg=ow.filter(canEJ),st=new Set(lg.map(n=>!!n.ej));
+  $('dh').textContent=lg.length?'速度・終点判定の設定':'速度の設定';
+  $('dej').hidden=!lg.length;$('dejc').indeterminate=st.size>1;$('dejc').checked=st.size===1&&[...st][0];
   $('dsp').value=v.length===1?v[0]:'';$('dsp').placeholder=v.length>1?'複数の値':'';
   d.hidden=false;
   d.style.left=Math.max(0,Math.min(x,innerWidth-250))+'px';
@@ -443,10 +461,12 @@ function openDetail(x,y){
   $('dsp').focus();
 }
 $('dok').onclick=()=>{
-  const v=+$('dsp').value;if(!(v>0))return msg('速度は0より大きい数にしてください');
+  const v=+$('dsp').value;if(!(v!==0&&isFinite(v)))return msg('速度は0以外の数にしてください');
   push();
-  for(const n of ownersOf()){n.speed=v;for(const q of n.p||[])delete q.speed}
-  $('dt').hidden=true;msg('速度を設定しました');
+  const ow=ownersOf();
+  for(const n of ow){n.speed=v;for(const q of n.p||[])delete q.speed}
+  if(!$('dejc').indeterminate)for(const n of ow)if(canEJ(n))n.ej=$('dejc').checked;
+  $('dt').hidden=true;msg('設定しました');
 };
 $('dx').onclick=()=>{$('dt').hidden=true};
 $('dt').addEventListener('keydown',e=>{if(e.key==='Enter')$('dok').click();else if(e.key==='Escape')$('dt').hidden=true});
@@ -496,6 +516,11 @@ cv.addEventListener('click',ev=>{
     if(h){const pr=hp?[hp]:partsOf(h);if(add){const all=pr.every(x=>ps.has(x));setPs(all?[...ps].filter(x=>!pr.includes(x)):[...ps,...pr])}else setPs(pr)}
     else if(!add)setPs([]);
     return;
+  }
+  if(h&&hp&&h.p&&h.p.length&&hp===h.p[h.p.length-1]){
+    push();notes=notes.filter(x=>x!==h);
+    pend={n:h.n,l:h.l,b:h.b,p:h.p.slice(),t:h.t,speed:h.speed,ej:h.ej,ext:true};
+    setPs([]);msg('続けて点を置いてください(Enter・Esc・右クリックで確定)');return;
   }
   if(h&&hp){delParts(new Set([hp]));return}
   setPs([]);
@@ -577,8 +602,8 @@ function load(j){
   notes=[];
   for(const x of j.notes||[]){
     const o={n:x.num,l:x.LPB||4,b:x.block,t:x.type||1};
-    if(x.speed>0&&x.speed!==1)o.speed=x.speed;
-    if(x.notes&&x.notes.length)o.p=x.notes.map(q=>({n:q.num,l:q.LPB||o.l,b:q.block}));
+    if(x.speed&&isFinite(x.speed)&&x.speed!==1)o.speed=x.speed;
+    if(x.notes&&x.notes.length){o.p=x.notes.map(q=>({n:q.num,l:q.LPB||o.l,b:q.block}));o.ej=canEJ(o)&&!!(x.endJudge||x.notes.some(q=>q.endJudge))}
     notes.push(o);
   }
   if(notes.length)setLP(clamp(notes[0].l|0||4,1,16));
@@ -588,7 +613,7 @@ function exp(){
   const ty=n=>n.t||(n.p?2:1);
   const o={name:$('nm').value,maxBlock:LANES,BPM:bpm(),offset:Math.round(OF),
     notes:notes.map(n=>n.p
-      ?{LPB:n.l,num:n.n,block:n.b,type:ty(n),speed:n.speed||1,notes:n.p.map(q=>({LPB:q.l,num:q.n,block:q.b,type:ty(n),speed:n.speed||1,notes:[]}))}
+      ?{LPB:n.l,num:n.n,block:n.b,type:ty(n),speed:n.speed||1,...EJ(n),notes:n.p.map(q=>({LPB:q.l,num:q.n,block:q.b,type:ty(n),speed:n.speed||1,...EJ(n),notes:[]}))}
       :{LPB:n.l,num:n.n,block:n.b,type:ty(n),speed:n.speed||1,notes:[]})};
   if(tempo.length>1)o.bpmChanges=tempo.slice(1).map(q=>({LPB:q.l,num:q.n,BPM:q.bpm}));
   if(JSON.stringify(types)!==DEF)o.noteTypes=types;
@@ -685,6 +710,11 @@ addEventListener('keydown',ev=>{
   else if(!c&&!ev.altKey&&/^[1-9]$/.test(ev.key)){const T=types[+ev.key-1];if(T){commit();curT=T.id;buildTabs()}}
   else if(!c&&!ev.altKey&&(k==='s'||k==='w')){const b=sec2beat(t),cb=Math.floor(b/4+1e-4)*4;seek(beat2sec(Math.max(0,k==='w'?cb+4:b-cb<1e-4?cb-4:cb)))}
   else if(!c&&!ev.altKey&&k==='q'){ev.preventDefault();bpmKey()}
+  else if(!c&&!ev.altKey&&k==='e'){
+    const lg=ownersOf().filter(canEJ);
+    if(!lg.length)msg('ロングノーツ(連打を除く)の点を選択してから押してください');
+    else{const on=!lg.every(n=>n.ej);push();lg.forEach(n=>{n.ej=on});msg('終点判定を'+(on?'オン':'オフ')+'にしました('+lg.length+'本)')}
+  }
   else if(k==='pageup'||k==='pagedown'){ev.preventDefault();setLP(clamp(lpb()+(k==='pageup'?1:-1),1,16))}
   else if(ev.altKey&&k.startsWith('arrow')&&sel.size){ev.preventDefault();nudge(k)}
   else if(k==='arrowup'){ev.preventDefault();mv(c?1:1/lpb())}
