@@ -292,7 +292,7 @@ function drawDoc(i,k,N){
     if(hv&&!playing&&beatOf(hv)>beatOf(lp)){g.fillStyle=PT.color;g.globalAlpha=.15;band(a,{x:cx(hv.b),y:Y(sec(hv.n,hv.l))});g.globalAlpha=1}
   }
   if(hv&&!playing&&!box&&mode==='place'){const T=typeOf({t:pend?pend.t:curT});g.globalAlpha=.4;g.fillStyle=T.color;head(cx(hv.b),Y(sec(hv.n,hv.l)),lw,false,T.shape);g.globalAlpha=1}
-  if(box&&i===ai){g.fillStyle='rgba(59,130,246,.12)';g.strokeStyle=LN;g.lineWidth=1;g.fillRect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);g.strokeRect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0)}
+  if(box&&i===ai){const by0=py-(box.s0-t)*pps;g.fillStyle='rgba(59,130,246,.12)';g.strokeStyle=LN;g.lineWidth=1;g.fillRect(box.x0,by0,box.x1-box.x0,box.y1-by0);g.strokeRect(box.x0,by0,box.x1-box.x0,box.y1-by0)}
   g.strokeStyle='#e11d2e';g.lineWidth=2;g.beginPath();g.moveTo(x0-14,py);g.lineTo(x0+w+14,py);g.stroke();
   if(N>1){
     const c=colRect(i),dd=docs[i],lab=dd.dif?dd.dif+(dd.leg?' (legacy)':''):'譜面'+(k+1);
@@ -349,11 +349,17 @@ function click(when,soft,hi){
   src.start(when,Math.random()*.1);src.stop(when+.22);
 }
 function sched(){const a=ls,to=t+.12;ls=to;if(!clapOn)return;for(const n of notes)for(const q of partsOf(n)){const x=sec(q.n,q.l);if(x>=a&&x<to)click(c0+x-t0,SOFT.includes(typeOf(n).name),typeOf(n).name==='トレース')}}
+function setMode(m){
+  if(mode===m)return;
+  mode=m;
+  document.querySelectorAll('[data-a^="m_"]').forEach(x=>x.classList.toggle('on',x.dataset.a==='m_'+mode));
+  buildTabs(true);
+}
 function buildTabs(only){
   const box=$('tabs');box.textContent='';
   for(const T of types){
     const b=document.createElement('button'),ic=document.createElement('i');
-    b.dataset.a='t_'+T.id;if(T.id===curT)b.className='on';
+    b.dataset.a='t_'+T.id;if(T.id===curT&&mode!=='select')b.className='on';
     ic.className='ic '+(['circle','diamond','ltri','rtri'].includes(T.shape)?T.shape:'square');ic.style.background=T.color;
     b.append(ic,T.name);box.append(b);
   }
@@ -477,7 +483,7 @@ cv.addEventListener('mousedown',ev=>{
   if(pickDoc(ev)){if(ev.button===0){swc=true;return}swx=true}
   if(ev.button!==0||pend)return;
   {const p0=pos(ev),h0=p0&&hit(p0),q0=rel(ev);if(h0&&!(ev.ctrlKey||ev.metaKey)){drag={h:h0,pr:hp?[hp]:partsOf(h0),one:!!(hp&&h0.p&&h0.p.length),x:q0.x,y:q0.y,on:false,al:0,ab:0,s:gp(ev)};return}}
-  if(ev.ctrlKey||ev.metaKey||mode==='select'){const q=rel(ev);box={x0:q.x,y0:q.y,x1:q.x,y1:q.y,add:ev.shiftKey}}
+  if(ev.ctrlKey||ev.metaKey||mode==='select'){const q=rel(ev),{py}=geo();box={x0:q.x,s0:t+(py-q.y)/pps,x1:q.x,y1:q.y,add:ev.shiftKey}}
 });
 addEventListener('mousemove',ev=>{
   if(box){const q=rel(ev);box.x1=q.x;box.y1=q.y}
@@ -493,9 +499,10 @@ addEventListener('mouseup',()=>{
   if(drag){const d=drag;drag=null;if(d.on){sortN();suppress=true;setTimeout(()=>{suppress=false},0)}return}
   if(!box)return;
   const b=box;box=null;
-  if(Math.abs(b.x1-b.x0)<5&&Math.abs(b.y1-b.y0)<5)return;
+  const{lw,x0,py}=geo(),by0=py-(b.s0-t)*pps;
+  if(Math.abs(b.x1-b.x0)<5&&Math.abs(b.y1-by0)<5)return;
   suppress=true;setTimeout(()=>{suppress=false},0);
-  const{lw,x0,py}=geo(),X0=Math.min(b.x0,b.x1),X1=Math.max(b.x0,b.x1),Y0=Math.min(b.y0,b.y1),Y1=Math.max(b.y0,b.y1);
+  const X0=Math.min(b.x0,b.x1),X1=Math.max(b.x0,b.x1),Y0=Math.min(by0,b.y1),Y1=Math.max(by0,b.y1);
   const ins=[];
   for(const n of notes)for(const q of partsOf(n)){const x=x0+lw*(q.b+.5),y=py-(sec(q.n,q.l)-t)*pps;if(x>=X0&&x<=X1&&y>=Y0&&y<=Y1)ins.push(q)}
   setPs([...(b.add?ps:[]),...ins]);
@@ -707,7 +714,7 @@ addEventListener('keydown',ev=>{
   if(['INPUT','SELECT','TEXTAREA'].includes(ev.target.tagName)||!$('dl').hidden)return;
   const c=ev.ctrlKey||ev.metaKey,k=ev.key.toLowerCase(),step=60/bpm()/lpb();
   if(k===' '){ev.preventDefault();playing?stop():play()}
-  else if(!c&&!ev.altKey&&/^[1-9]$/.test(ev.key)){const T=types[+ev.key-1];if(T){commit();curT=T.id;buildTabs()}}
+  else if(!c&&!ev.altKey&&/^[1-9]$/.test(ev.key)){const T=types[+ev.key-1];if(T){commit();curT=T.id;setMode('place');buildTabs()}}
   else if(!c&&!ev.altKey&&(k==='s'||k==='w')){const b=sec2beat(t),cb=Math.floor(b/4+1e-4)*4;seek(beat2sec(Math.max(0,k==='w'?cb+4:b-cb<1e-4?cb-4:cb)))}
   else if(!c&&!ev.altKey&&k==='q'){ev.preventDefault();bpmKey()}
   else if(!c&&!ev.altKey&&k==='e'){
@@ -802,7 +809,7 @@ $('bdi').addEventListener('keydown',e=>{
 });
 function flip(){if(!ps.size)return;push();for(const x of ps)x.b=LANES-1-x.b}
 const ACT={
-  m_place:()=>{mode='place'},m_select:()=>{mode='select'},
+  m_place:()=>setMode('place'),m_select:()=>setMode('select'),
   clap:()=>{clapOn=!clapOn;$('cp').classList.toggle('on',clapOn)},
   addtype:()=>{push();const id=Math.max(...types.map(x=>x.id))+1;types.push({id,name:'種類'+id,color:'#10b981',shape:'circle',long:false});curT=id;buildTabs()},
   deltype:()=>{if(types.length<2)return msg('最後の種類は削除できません');if(notes.some(n=>n.t===curT))return msg('この種類のノーツがあるため削除できません');push();types=types.filter(x=>x.id!==curT);curT=types[0].id;buildTabs()},
@@ -818,7 +825,7 @@ const ACT={
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a;
-  if(a.startsWith('t_')){commit();curT=+a.slice(2);buildTabs()}else ACT[a]();
+  if(a.startsWith('t_')){commit();curT=+a.slice(2);setMode('place');buildTabs()}else ACT[a]();
   b.blur();pend&&mode!=='place'&&commit();
   document.querySelectorAll('[data-a^="m_"]').forEach(x=>x.classList.toggle('on',x.dataset.a==='m_'+mode));
 });
